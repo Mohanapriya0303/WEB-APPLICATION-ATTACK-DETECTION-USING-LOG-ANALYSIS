@@ -1,0 +1,46 @@
+[
+  {
+    "feature": "url_length",
+    "importance": 0.1793
+  },
+  {
+    "feature": "has_xss_keyword",
+    "importance": 0.1686
+  },
+  {
+    "feature": "is_login_path",
+    "importance": 0.1675
+  },
+  {
+    "feature": "num_special_chars",
+    "importance": 0.1617
+  },
+  {
+    "feature": "is_post",
+    "importance": 0.0993
+  },
+  {
+    "feature": "has_sql_keyword",
+    "importance": 0.073
+  },
+  {
+    "feature": "requests_last_10s",
+    "importance": 0.0578
+  },
+  {
+    "feature": "response_size",
+    "importance": 0.0468
+  },
+  {
+    "feature": "num_params",
+    "importance": 0.0432
+  },
+  {
+    "feature": "status_code",
+    "importance": 0.0028
+  },
+  {
+    "feature": "has_traversal_keyword",
+    "importance": 0.0
+  }
+]

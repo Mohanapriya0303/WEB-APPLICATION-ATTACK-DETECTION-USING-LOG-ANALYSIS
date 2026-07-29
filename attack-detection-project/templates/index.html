@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Web Attack Detection — Console</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="{{ url_for('static', filename='chart.umd.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="scanline"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◆</span>
+    <div class="brand-text">
+      <span class="brand-title">ATTACK<span class="brand-accent">_</span>WATCH</span>
+      <span class="brand-sub">web application log console</span>
+    </div>
+  </div>
+  <div class="status-pill" id="status-pill">
+    <span class="dot"></span>
+    <span id="status-label">LOADING FEED…</span>
+  </div>
+</header>
+
+<main class="grid">
+
+  <section class="kpi-row">
+    <div class="kpi">
+      <span class="kpi-label">Total Requests</span>
+      <span class="kpi-value" id="kpi-total">—</span>
+    </div>
+    <div class="kpi kpi-danger">
+      <span class="kpi-label">Flagged Attacks</span>
+      <span class="kpi-value" id="kpi-attacks">—</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Attack Rate</span>
+      <span class="kpi-value" id="kpi-rate">—</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Unique IPs</span>
+      <span class="kpi-value" id="kpi-ips">—</span>
+    </div>
+    <div class="kpi kpi-danger">
+      <span class="kpi-label">Attacking IPs</span>
+      <span class="kpi-value" id="kpi-attacker-ips">—</span>
+    </div>
+  </section>
+
+  <section class="panel panel-wide">
+    <div class="panel-head">
+      <h2>Request Timeline</h2>
+      <span class="panel-sub">Normal vs Attack, by hour</span>
+    </div>
+    <canvas id="chart-timeline" height="90"></canvas>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Attack Types</h2>
+      <span class="panel-sub">distribution</span>
+    </div>
+    <canvas id="chart-types"></canvas>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Status Codes</h2>
+      <span class="panel-sub">response codes</span>
+    </div>
+    <canvas id="chart-status"></canvas>
+  </section>
+
+  <section class="panel panel-wide">
+    <div class="panel-head">
+      <h2>Top Attacking IPs</h2>
+      <span class="panel-sub">ranked by request volume</span>
+    </div>
+    <table class="data-table" id="table-ips">
+      <thead>
+        <tr><th>IP Address</th><th>Requests</th><th>Attack Types</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="panel panel-wide">
+    <div class="panel-head log-panel-head">
+      <div>
+        <h2>All Logs</h2>
+        <span class="panel-sub" id="log-count-label">loading…</span>
+      </div>
+      <div class="log-controls">
+        <input type="text" id="log-search" class="log-search" placeholder="search IP or URL…">
+        <select id="log-filter" class="log-filter">
+          <option value="all">All predictions</option>
+          <option value="Attack">Attack only</option>
+          <option value="Normal">Normal only</option>
+        </select>
+      </div>
+    </div>
+    <table class="data-table" id="table-logs">
+      <thead>
+        <tr><th>Timestamp</th><th>IP</th><th>Method</th><th>URL</th><th>Status</th><th>Size</th><th>Type</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div class="pager">
+      <button id="pager-prev" class="pager-btn">‹ Prev</button>
+      <span id="pager-label" class="pager-label">page 1</span>
+      <button id="pager-next" class="pager-btn">Next ›</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
